@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Classic Cipher Visualizer for Hill, Affine and Playfair ciphers.">
+    <title>Classic Cipher Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">CRYPT<span>O</span>LAB</div>
+    <nav>
+        <a href="#workspace">Visualizer</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="tag">CLASSICAL CRYPTOGRAPHY TOOLKIT</div>
+        <h1>Classic Cipher <span>Visualizer</span></h1>
+        <p>
+            Explore, encrypt, decrypt and understand classical
+            cryptographic algorithms through interactive visualizations.
+        </p>
+    </section>
+
+    <section id="workspace" class="workspace">
+
+        <div class="cipher-tabs">
+            <button class="tab active" data-cipher="hill">Hill Cipher</button>
+            <button class="tab" data-cipher="affine">Affine Cipher</button>
+            <button class="tab" data-cipher="playfair">Playfair Cipher</button>
+        </div>
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">ENCRYPTION WORKSPACE</span>
+                    <h2 id="cipherTitle">Hill Cipher</h2>
+                    <p id="cipherDescription">
+                        Matrix-based polygraphic substitution cipher.
+                    </p>
+                </div>
+                <div class="status">● READY</div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-section">
+                    <label for="message">INPUT MESSAGE</label>
+                    <textarea id="message"
+                        placeholder="Enter your message here..."
+                        rows="5">HELLO WORLD</textarea>
+                </div>
+
+                <div class="input-section">
+                    <label for="key">CIPHER KEY</label>
+                    <input id="key" type="text" value="3,3,2,5">
+                    <small id="keyHelp">
+                        Enter four numbers for the 2×2 Hill matrix.
+                    </small>
+                </div>
+            </div>
+
+            <div id="matrixArea" class="visual-area">
+                <h3>Hill Cipher Key Matrix</h3>
+                <div class="matrix" id="matrixDisplay">
+                    <span>3</span><span>3</span>
+                    <span>2</span><span>5</span>
+                </div>
+            </div>
+
+            <div id="playfairArea" class="visual-area hidden">
+                <h3>Playfair 5×5 Key Matrix</h3>
+                <div id="playfairMatrix" class="playfair-matrix"></div>
+            </div>
+
+            <div class="actions">
+                <button id="encryptBtn" class="primary-btn">
+                    Encrypt Message →
+                </button>
+                <button id="decryptBtn" class="secondary-btn">
+                    Decrypt Message
+                </button>
+                <button id="resetBtn" class="reset-btn">Reset</button>
+            </div>
+
+            <div class="result-section">
+                <div class="result-header">
+                    <label>OUTPUT RESULT</label>
+                    <button id="copyBtn" class="copy-btn">Copy</button>
+                </div>
+                <div id="output" class="output">
+                    Your result will appear here...
+                </div>
+            </div>
+
+            <div class="steps-section">
+                <h3>Encryption Visualization</h3>
+                <p class="steps-intro">
+                    Follow the mathematical operations performed by the cipher.
+                </p>
+                <div id="steps">
+                    <div class="empty-state">
+                        Enter a message and click Encrypt or Decrypt
+                        to see the steps.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Classic Cryptography</h2>
+        <p>
+            Classical ciphers are historical encryption techniques
+            that transform readable plaintext into ciphertext using
+            mathematical operations and secret keys.
+        </p>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Hill Cipher</h3>
+                <p>Uses linear algebra and modular arithmetic to encrypt groups of letters.</p>
+            </div>
+            <div class="about-card">
+                <h3>Affine Cipher</h3>
+                <p>Uses multiplication and addition modulo 26 to substitute letters.</p>
+            </div>
+            <div class="about-card">
+                <h3>Playfair Cipher</h3>
+                <p>Encrypts pairs of letters using a 5×5 letter matrix.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Classic Cipher Visualizer | Educational Cryptography Project</p>
+        <p>Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
